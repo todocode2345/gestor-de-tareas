@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Tareas - Empresa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="logo-mini">
+    <span class="logo-icon">⚡</span>
+    <span class="logo-text">Kelvin Rodríguez</span>
+  </div>
+
+  <div class="container">
+    <header>
+      <h1>Gestor de Tareas</h1>
+      <p class="subtitle">Administra tareas de la empresa — fecha, estado y seguimiento.</p>
+    </header>
+
+    <section class="card form-card">
+      <h2>Crear nueva tarea</h2>
+      <form id="taskForm">
+        <div class="row">
+          <label for="title">Título *</label>
+          <input type="text" id="title" placeholder="Ej: Preparar informe semanal" required>
+        </div>
+        <div class="row">
+          <label for="description">Descripción</label>
+          <textarea id="description" rows="3" placeholder="Detalles de la tarea (opcional)"></textarea>
+        </div>
+        <div class="row grid-2">
+          <div>
+            <label for="date">Fecha</label>
+            <input type="date" id="date">
+          </div>
+          <div>
+            <label for="priority">Prioridad</label>
+            <select id="priority">
+              <option value="Alta">Alta</option>
+              <option value="Media" selected>Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Agregar tarea</button>
+          <button type="reset" class="btn">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="controls card">
+      <div class="row grid-3">
+        <div>
+          <label for="filterState">Filtrar por estado</label>
+          <select id="filterState">
+            <option value="Todas">Todas</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En Proceso">En Proceso</option>
+            <option value="Completada">Completada</option>
+            <option value="Finalizada">Finalizada</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterPriority">Filtrar por prioridad</label>
+          <select id="filterPriority">
+            <option value="Todas">Todas</option>
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+        <div>
+          <label for="searchTask">Buscar</label>
+          <input type="search" id="searchTask" placeholder="Buscar...">
+        </div>
+      </div>
+    </section>
+
+    <section class="card tasks-card">
+      <h2>Lista de tareas</h2>
+      <div id="tasksList" class="tasks-list"></div>
+      <div class="empty" id="emptyState">No hay tareas todavía. Añade una arriba.</div>
+    </section>
+
+    <footer class="footer">
+      <small>Gestor de Tareas · Demo · Almacenado localmente en el navegador</small>
+    </footer>
+  </div>
+
+ 
+  <script src="base-de-datos.js"></script>
+  <script src="scritp.js"></script>
+</body>
+</html>
